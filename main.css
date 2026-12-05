@@ -1023,4 +1023,24 @@ button {
         inset 0 0 0 3px white;
     border-radius: 7px;
     z-index: 2;
+    
+}
+#demo {
+    padding: 3px;
+    font-size: 31px;
+    text-align: left;
+    top: 130px;
+    left: 410px;
+    bottom: auto;
+    transform: none;  
+}
+
+.div_shut_the_fuck_up3 {
+    text-align: left
+}
+
+.Chatbot-overlay {
+    position: absolute;
+    z-index: 5;
+    color: white;
 }

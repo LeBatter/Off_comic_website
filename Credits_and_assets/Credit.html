@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+  <script src="../javascript.js"></script>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=0.5">
+   <link rel="stylesheet" href="../main.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300&display=swap" rel="stylesheet">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+   <title>Off 2 Comic</title>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel = "icon" href="../Assets/icon_head_96x96.png" type = "image/png" sizes="96x96"> <link rel="shortcut icon" href="../Assets/favicon.ico" /> <link rel="icon" type="image/svg+xml" href="../Assets/favicon.svg" />
+    </head>
+  <body>
+   <article id="Loader_Worker" style="display: none;" class="fade-in-text"> 
+<div>
+ <h1>Credits</h1> 
+</div>
+<nav>
+  <ul>
+    <li><a href="../index.html">Main Page</a></li>
+    <li id=Comics><a href="../Comics_&_Gallery.html">Comics & Gallery</a></li>
+    <li id=ContactMe><a href="../E-mailToMe.html">Contact me!</a></li>
+    <li class="You_are_here"><a class="You_are_here">Credits</a></li>
+    <li id=Shop><a href="../Zacheries_Shop_Menu_Only.html">Zacharie's Shop</a></li>
+  </ul>
+</nav>
+    
+
+       
+
+    <div style="padding-top: 30px">
+    <p class="InTheMiddle">
+    This page labels all artist that helped me out with this comic. I cannot be more honored that these people took time or cared enough to draw for me or just to check my content.<br>
+    <br>Artist Credits in no particular order:<br>
+    <br><strong>a good username</strong> for telling me this wonderful font. (P.S. Which, by the way, I couldn't use because for some reason the font color changes depending on the size of the site. I don't know what is causing it, but I am too damn impatient to figure it out.)<br>
+    <br>
+    <strong>snoe</strong> for helping me with the syntax, whom without I might have been stuck for months.<br>
+    <br><strong>Experimentieren</strong> for checking my comics for grammar errors.<br>
+    <br>
+      <strong>Jouk</strong> for also checking my comics for grammar errors AND for making sprites I required dearly. If you have time check his game out called Night Fishers: <a href="https://mikromuovi.itch.io/nightfishers">https://mikromuovi.itch.io/nightfishers</a> or his youtube channel: <a href="https://www.youtube.com/@Mikromuovi1">https://www.youtube.com/@Mikromuovi1</a><br>
+    <br>
+    <strong>Cỏ May Bay</strong> for helping me also with JavaScript and making The Clock GIF. His Twitter:<a href="http://twitter.com/comaybay">http://twitter.com/comaybay</a> or his facebook: <a href="https://www.facebook.com/share/1A5wp2764a/">https://www.facebook.com/share/1A5wp2764a/</a><br>
+    <br>
+    <strong>Maus, (his tumblr page:<a href="https://www.tumblr.com/mauuuus">https://www.tumblr.com/mauuuus</a> or his tiktok: <a href="https://www.tiktok.com/@destructordeisrealitas?_r=1&_t=ZM-91SWDrOcORn">https://www.tiktok.com/@destructordeisrealitas?_r=1&_t=ZM-91SWDrOcORn</a>)<br> Lann, (her tumblr page:<a href="https://www.tumblr.com/anitilitai">https://www.tumblr.com/anitilitai</a>)<br> Cathy Miller (her tumblr page:<a href="https://www.tumblr.com/cathymiller2049">https://www.tumblr.com/cathymiller2049</a>)<br> and Lain (their tumblr page:<a href="https://www.tumblr.com/mr-aimalost">https://www.tumblr.com/mr-aimalost</a>)</strong> for liking my comic and drawing incredible fanart for me.<br>
+    <br>
+    Warning these have spoilers in them if you haven't checked them yet only click it if you do not care about the story and pacing.<br>
+    <br>
+    Public domain art from Reminesence 1 with sources names etc.:<a href="Council_of_six_credit.html">Reminesence 1 Credit</a>
+    </p>     
+    </div>
+       
+       
+       
+    <div id="loader-screen" class="fade-out-text">
+    <div class="container">
+      <h2 id="loader">Page Purification in progress<span id="wait">.</span></h2>
+      <div class="progress"></div>
+      <div class="bar-space"></div>
+    </div>
+  </div>
+</article>      
+      
+    <script>
+  if (!localStorage.getItem("hasLoadedBeforeinCredit")) {
+    localStorage.setItem("hasLoadedBeforeinCredit", "true");
+
+    // Show loader once
+    const loaderScreen = document.getElementById("loader-screen");
+    const wait = document.getElementById("wait");
+    loaderScreen.style.display = "block";
+
+    // Start dots animation (ONLY updates dots)
+    const dots = window.setInterval(function () {
+      if (wait.innerHTML.length > 2) wait.innerHTML = "";
+      else wait.innerHTML += ".";
+    }, 1000);
+
+    window.addEventListener("load", function () {
+      let pb = new Progress(15, 0, 100, { parent: ".progress" });
+      pb.startTo(5, 400);
+
+      setTimeout(() => {
+        document.getElementById("loader").innerHTML = "Page Purification done.";
+      }, 6500);
+
+      setTimeout(() => {
+        // STOP the interval so it can't re-show anything
+        clearInterval(dots);
+
+        loaderScreen.style.display = "none";
+        document.getElementById("Loader_Worker").style.display = "block";
+      }, 12000);
+    });
+  } else {
+    window.addEventListener("load", function () {
+      document.getElementById("loader-screen").style.display = "none";
+      document.getElementById("Loader_Worker").style.display = "block";
+    });
+  }
+</script>
+    <script>
+   if (localStorage.getItem("Shop_avalaible") === "yes"){
+     document.getElementById("Shop").style.display = "inline-block";
+   }
+   </script>
+</body>
+</html>

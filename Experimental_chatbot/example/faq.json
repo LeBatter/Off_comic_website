@@ -1,0 +1,59 @@
+{
+ "name": "",
+ "colour": "#000000",
+ "button": "",
+ "greeting": "... yes?",
+ "fallback": "I don't know what are you talking about.",
+ "threshold": 0.34,
+ "faqs": [
+  {
+   "q": "What are you doing here?",
+   "keywords": [
+    "doing",
+    "perimeter"
+   ],
+   "a": "I am an outer perimeter guard I was told to guard this post for intruders. Like yourself. However I was meant to be relieved of post for a long ago. I hope they are doing fine back there."
+  },
+  {
+   "q": "Where are we?",
+   "keywords": [
+    "where"
+   ],
+   "a": "We are at the outer perimeter wall that allows you inside this camp. We are here to secure chocke point. Beyond this camp is the no man's land. Only the mad enters that place. And logistics."
+  },
+  {
+   "q": "Can you let me in?",
+   "keywords": [
+    "let",
+    "in"
+   ],
+   "a": "I am not allowed to let in unathorized personal. But I don't think I can do much about stopping you..."
+  },
+  {
+   "q": "You guys ever have to club anyone?",
+   "keywords": [
+    "club"
+   ],
+   "a": "What?! no! Why would we?"
+  },
+  {
+   "q": "What do you know of Sector 5?",
+   "keywords": [
+    "Sector 5",
+    "this",
+    "sector"
+   ],
+   "a": "Sector 5... yes, well there isn't much to say about it. Its a huge warzone. Abominations and specters are pouring out of a huge chasm quite frequently. We can kill the monsters but the specters? Our bullets do nothing against them. Only the commando units from Sector 6 can fight them but there is only a few of them..."
+  },
+  {
+   "q": "Commando?",
+   "keywords": [
+    "Commando",
+    "Spec ops",
+    "task force"
+   ],
+   "a": "Lord Marquis ammased a huge private army to fight these monstrocaties. They are efficent. Currently there is one member of them in the camp. You will meet him if you enter the camp."
+  }
+ ]
+
+}
