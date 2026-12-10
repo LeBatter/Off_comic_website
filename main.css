@@ -1029,8 +1029,8 @@ button {
     padding: 3px;
     font-size: 31px;
     text-align: left;
-    top: 130px;
-    left: 410px;
+    top: 350px;
+    left: 41%;
     bottom: auto;
     transform: none;  
 }
@@ -1043,4 +1043,28 @@ button {
     position: absolute;
     z-index: 5;
     color: white;
+}
+
+.Talking {
+    width: 70rem;
+    margin-top: 1rem;
+    padding-bottom: 5rem;
+    z-index: 0;
+    position: relative;
+}
+
+.talking_head_1 {
+    z-index: 5;
+    width: 18rem;
+    position: relative;
+    float: left;
+    bottom: 967px
+}
+
+.talking_head_2 {
+    z-index: 5;
+    width: 20rem;
+    position: relative;
+    float: right;
+    bottom: 904px
 }
