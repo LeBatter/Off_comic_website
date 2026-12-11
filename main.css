@@ -1056,15 +1056,133 @@ button {
 .talking_head_1 {
     z-index: 5;
     width: 18rem;
-    position: relative;
-    float: left;
-    bottom: 967px
+    position: absolute;
+    left: 0;
+    top: 129.5px;
 }
 
 .talking_head_2 {
     z-index: 5;
     width: 20rem;
-    position: relative;
+    position: absolute;
     float: right;
-    bottom: 904px
+    right: 0;
+    top: 192px;
+}
+
+.Pow1 {
+    z-index: 2;
+    width: 17rem;
+    height: 906px;
+    position: absolute;
+    left: 93px;
+    top: 107px;
+}
+
+.Pow2 {
+    z-index: 3;
+    width: 18rem;
+    height: 906px;
+    position: absolute;
+    left: 37px;
+    top: 107px;
+}
+
+.Pow3 {
+    z-index: 4;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    left: 0;
+    top: 108px;
+}
+
+.Pow4 {
+    z-index: 2;
+    width: 14rem;
+    height: auto;
+    position: absolute;
+    left: 111px;
+    top: 670px;
+}
+
+.Explosion {
+    z-index: 2;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    right: 52px;
+    top: 781px;
+}
+
+.Explosion2 {
+    z-index: 2;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    right: 94px;
+    top: 593px;
+}
+
+.Explosion3 {
+    top: 500px;
+    z-index: 2;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    right: 77px;
+}
+
+.Explosion4 {
+    z-index: 2;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    right: 26px;
+    top: 361px;
+}
+
+.Explosion5 {
+    z-index: 2;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    right: 1px;
+    top: 208px;
+}
+
+.Explosion6 {
+    z-index: 2;
+    width: 22rem;
+    height: auto;
+    position: absolute;
+    right: -127px;
+    top: 266px;
+}
+
+.Explosion7 {
+    z-index: 1;
+    width: 22rem;
+    height: auto;
+    position: absolute;
+    right: -134px;
+    top: 170px;
+}
+
+.Pow5 {
+    z-index: 4;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    left: -233px;
+    top: 108px;
+}
+
+.Explosion1 {
+    z-index: 2;
+    width: 18rem;
+    height: auto;
+    position: absolute;
+    right: 52px;
+    top: 781px;
 }

@@ -19,19 +19,33 @@
 </head>
 <body>
 
-<div class="picture_centerer">
+<div class="picture_centerer" style="zoom: 90%;">
   <div class="zoom-scope">
-    <div style="position: relative; width: 70rem; padding-top: 130px;">
+    <div style="position: relative; width: 70rem; padding-top: 30px; overflow: hidden;">
         <img id="mainImage" src="Chatbot_Assets/Background.JPG" class="Talking">
-        <img src="Chatbot_Assets/Batter.webp" class=talking_head_1>
-        <img src="Chatbot_Assets/Soldier.webp" class=talking_head_2>
+        <div>
+            <img src="Chatbot_Assets/Batter.webp" class=talking_head_1>
+            <img src="Chatbot_Assets/Pow4.png" class=Pow1>
+            <img src="Chatbot_Assets/Pow5.webp" class=Pow2>
+            <img src="Chatbot_Assets/Pow6.webp" class=Pow3>
+            <img src="Chatbot_Assets/Pow6.webp" class=Pow4>
+            <img src="Chatbot_Assets/Pow3.webp" class=Pow5>
+            <img src="Chatbot_Assets/Soldier.webp" class=talking_head_2>
+            <img src="Chatbot_Assets/Explosion1.webp" class=Explosion>
+            <img src="Chatbot_Assets/Explosion2.webp" class=Explosion2>
+            <img src="Chatbot_Assets/Explosion1.webp" class=Explosion3>
+            <img src="Chatbot_Assets/Explosion3.webp" class=Explosion4>
+            <img src="Chatbot_Assets/Explosion4.webp" class=Explosion5>
+            <img src="Chatbot_Assets/Explosion1.webp" class=Explosion6>
+            <img src="Chatbot_Assets/Explosion3.webp" class=Explosion7>
+        </div>
     </div>
     <div class="Chatbot-overlay" id="demo">
     </div>
   </div>
 </div>
     
-    <script src="faq-bot.js" defer></script>
+<script src="faq-bot.js" defer></script>
 <script>window.addEventListener("DOMContentLoaded",function(){fetch("example/faq.json").then(function(r){return r.json()}).then(function(c){c.inline="#demo";TCHFaqBot.mount(c)})});</script>
-    </body>
+</body>
 </html>
