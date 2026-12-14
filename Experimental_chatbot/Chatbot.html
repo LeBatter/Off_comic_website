@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
-    <script src="javascript.js"></script>
+    <script src="../javascript.js"></script>
      <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=0.5">
    <link rel="stylesheet" href="../main.css">
@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
    <title>Off 2 Comic</title>
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-            <link rel = "icon" href="Assets/icon_head_96x96.png" type = "../image/png" sizes="96x96"> <link rel="shortcut icon" href="../Assets/favicon.ico" /> <link rel="icon" type="../image/svg+xml" href="../Assets/favicon.svg" />
+            <link rel = "icon" href="../Assets/icon_head_96x96.png" type = "../image/png" sizes="96x96"> <link rel="shortcut icon" href="../Assets/favicon.ico" /> <link rel="icon" type="../image/svg+xml" href="../Assets/favicon.svg" />
       <meta name="description" content="A free, open-source FAQ chatbot for small business websites. One script, no AI service, no API key, no monthly fee, no cookies. It answers only from your approved questions, so it never makes things up.">
     <link rel="canonical" href="https://www.tchworks.co.uk/no-fee-faq-chatbot/">
 </head>
@@ -22,30 +22,75 @@
 <div class="picture_centerer" style="zoom: 90%;">
   <div class="zoom-scope">
     <div style="position: relative; width: 70rem; padding-top: 30px; overflow: hidden;">
-        <img id="mainImage" src="Chatbot_Assets/Background.JPG" class="Talking">
-        <div>
-            <img src="Chatbot_Assets/Batter.webp" class=talking_head_1>
-            <img src="Chatbot_Assets/Pow4.png" class=Pow1>
-            <img src="Chatbot_Assets/Pow5.webp" class=Pow2>
-            <img src="Chatbot_Assets/Pow6.webp" class=Pow3>
-            <img src="Chatbot_Assets/Pow6.webp" class=Pow4>
-            <img src="Chatbot_Assets/Pow3.webp" class=Pow5>
-            <img src="Chatbot_Assets/Soldier.webp" class=talking_head_2>
-            <img src="Chatbot_Assets/Explosion1.webp" class=Explosion>
-            <img src="Chatbot_Assets/Explosion2.webp" class=Explosion2>
-            <img src="Chatbot_Assets/Explosion1.webp" class=Explosion3>
-            <img src="Chatbot_Assets/Explosion3.webp" class=Explosion4>
-            <img src="Chatbot_Assets/Explosion4.webp" class=Explosion5>
-            <img src="Chatbot_Assets/Explosion1.webp" class=Explosion6>
-            <img src="Chatbot_Assets/Explosion3.webp" class=Explosion7>
+        <img id="mainImage" src="Chatbot_Assets/Background.JPG" class="Talking fly-down">
+        <div id="comic-sprites">
+            <img src="Chatbot_Assets/Batter.webp" class="talking_head_1 fly-left" />
+            <img src="Chatbot_Assets/Pow4.png" class="Pow1 fly-left" />
+            <img src="Chatbot_Assets/Pow5.webp" class="Pow2 fly-left" />
+            <img src="Chatbot_Assets/Pow6.webp" class="Pow3 fly-left" />
+            <img src="Chatbot_Assets/Pow6.webp" class="Pow4 fly-left" />
+            <img src="Chatbot_Assets/Pow3.webp" class="Pow5 fly-left" />
+            <img src="Chatbot_Assets/Soldier.webp" class="talking_head_2 fly-right" />
+            <img src="Chatbot_Assets/Explosion1.webp" class="Explosion fly-right" />
+            <img src="Chatbot_Assets/Explosion2.webp" class="Explosion2 fly-right" />
+            <img src="Chatbot_Assets/Explosion1.webp" class="Explosion3 fly-right" />
+            <img src="Chatbot_Assets/Explosion3.webp" class="Explosion4 fly-right" />
+            <img src="Chatbot_Assets/Explosion4.webp" class="Explosion5 fly-right" />
+            <img src="Chatbot_Assets/Explosion1.webp" class="Explosion6 fly-right" />
+            <img src="Chatbot_Assets/Explosion3.webp" class="Explosion7 fly-right" />
         </div>
     </div>
-    <div class="Chatbot-overlay" id="demo">
+            <div id="inquiring-banner" class="inquiring-box">Inquiring in progress...</div>
+    <div class="Chatbot-overlay fly-up" id="demo">
     </div>
   </div>
 </div>
     
 <script src="faq-bot.js" defer></script>
-<script>window.addEventListener("DOMContentLoaded",function(){fetch("example/faq.json").then(function(r){return r.json()}).then(function(c){c.inline="#demo";TCHFaqBot.mount(c)})});</script>
+<script>
+window.addEventListener("DOMContentLoaded", function() {
+    // 1. Background enters first
+    document.getElementById("mainImage").style.setProperty("--delay", "0.7s");
+
+    // 2. Sprites stagger in after background starts arriving
+    const sprites = document.querySelectorAll("#comic-sprites img");
+    const startOffset = 1;
+    const step = 0.22;
+
+    sprites.forEach(function(img, index) {
+        img.style.setProperty("--delay", (startOffset + index * step) + "s");
+    });
+    
+    const lastSpriteStart = startOffset + ((sprites.length - 1) * step);
+    const spritesDoneTime = lastSpriteStart + 0.45;
+    const bannerDuration = 1.2;
+    
+    const banner = document.getElementById("inquiring-banner");
+    setTimeout(function() {
+        banner.classList.add("visible");
+    }, spritesDoneTime * 1000);
+    
+    const chatDelay = spritesDoneTime + bannerDuration;
+    setTimeout(function() {
+        banner.classList.remove("visible");
+    }, chatDelay * 1000);
+
+    // 3. Define demoEl and set its fly-in delay
+    const demoEl = document.getElementById("demo");
+    demoEl.style.setProperty("--delay", chatDelay + "s");
+    
+    // 4. Mount chatbot
+    if (!demoEl.dataset.mounted) {
+        demoEl.dataset.mounted = "true";
+        fetch("example/faq.json")
+            .then(function(r) { return r.json(); })
+            .then(function(c) {
+                demoEl.innerHTML = "";
+                c.inline = "#demo";
+                TCHFaqBot.mount(c);
+            });
+    }
+});
+    </script>
 </body>
 </html>

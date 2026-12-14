@@ -1073,7 +1073,7 @@ button {
 .Pow1 {
     z-index: 2;
     width: 17rem;
-    height: 906px;
+    height: 905px;
     position: absolute;
     left: 93px;
     top: 107px;
@@ -1082,7 +1082,7 @@ button {
 .Pow2 {
     z-index: 3;
     width: 18rem;
-    height: 906px;
+    height: 905px;
     position: absolute;
     left: 37px;
     top: 107px;
@@ -1185,4 +1185,78 @@ button {
     position: absolute;
     right: 52px;
     top: 781px;
+}
+
+.fly-left,
+.fly-right,
+.fly-up,
+.fly-down {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+    animation-delay: var(--delay, 0.2s);
+}
+
+/* Slower duration for elements flying from the left */
+.fly-left {
+    animation-name: flyInLeft;
+    animation-duration: 0.8s;
+}
+
+.fly-right {
+    animation-name: flyInRight;
+}
+
+/* Background flies in from the bottom */
+.fly-down {
+    animation-name: flyInDown;
+    animation-duration: 0.6s;
+}
+
+/* Chatbot overlay flies in from the top */
+.fly-up {
+    animation-name: flyInUp;
+    animation-duration: 0.6s;
+}
+
+@keyframes flyInLeft {
+    from { transform: translateX(-100vw); }
+    to { transform: translateX(0); }
+}
+
+@keyframes flyInRight {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(0); }
+}
+
+@keyframes flyInDown {
+    from { transform: translateY(200vh); }
+    to { transform: translateY(0); }
+}
+
+@keyframes flyInUp {
+    from { transform: translateY(-100vh); }
+    to { transform: translateY(0); }
+}
+.inquiring-box {
+    position: absolute;
+    bottom: 84px;
+    left: 0;
+    right: 43rem;
+    background: rgba(95, 95, 105, 0.4);
+    color: white;
+    font-size: 2.4rem;
+    text-align: left;
+    padding: 0.7rem 1.2rem;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s step-end;
+}
+
+.inquiring-box.visible {
+    opacity: 1;
+}
+.inquiring-box.hidden {
+    opacity: 0;
 }
